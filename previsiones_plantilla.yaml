@@ -1,0 +1,143 @@
+# =====================================================================
+# PREVISIONES A LARGO PLAZO por clase de activo
+# =====================================================================
+# Cómo leer este fichero:
+#
+# - Todas las cifras anuales van en TANTO POR UNO: 0.05 significa 5 %.
+# - Las rentabilidades son nominales en EUR, si la fuente lo permite.
+#   Si la fuente solo da cifras en otra moneda o en términos reales,
+#   indícalo en el campo "fuente".
+# - Cada cifra debe tener su fuente, fecha de publicación y horizonte
+#   (años a los que se refiere la previsión).
+# - El usuario confirma cada cifra antes de guardarla: cambia
+#   "confirmado: false" a "confirmado: true" solo después de revisarla.
+#   Las cifras no confirmadas no deben usarse.
+# - Si una clase no tiene previsión (valor null), el programa usa solo
+#   el histórico y avisa en el informe.
+# - confianza (de 0 a 1) = cuánto pesa la previsión frente al histórico
+#   en el rendimiento esperado. 0 = no pesa nada; 1 = pesa todo.
+# - Se revisa una vez al año.
+#
+# No inventar cifras: si no hay una previsión fiable, dejar null.
+# =====================================================================
+
+previsiones:
+  rv_global_desarrollada:
+    rentabilidad_anual: null
+    volatilidad_anual: null
+    confianza: 0.5
+    fuente: ""
+    fecha_publicacion: ""
+    horizonte: ""
+    confirmado: false
+
+  rv_global:
+    rentabilidad_anual: null
+    volatilidad_anual: null
+    confianza: 0.5
+    fuente: ""
+    fecha_publicacion: ""
+    horizonte: ""
+    confirmado: false
+
+  rv_eeuu:
+    rentabilidad_anual: null
+    volatilidad_anual: null
+    confianza: 0.5
+    fuente: ""
+    fecha_publicacion: ""
+    horizonte: ""
+    confirmado: false
+
+  rv_europa:
+    rentabilidad_anual: null
+    volatilidad_anual: null
+    confianza: 0.5
+    fuente: ""
+    fecha_publicacion: ""
+    horizonte: ""
+    confirmado: false
+
+  rv_emergentes:
+    rentabilidad_anual: null
+    volatilidad_anual: null
+    confianza: 0.5
+    fuente: ""
+    fecha_publicacion: ""
+    horizonte: ""
+    confirmado: false
+
+  bonos_globales_cubiertos:
+    rentabilidad_anual: null
+    volatilidad_anual: null
+    confianza: 0.5
+    fuente: ""
+    fecha_publicacion: ""
+    horizonte: ""
+    confirmado: false
+
+  bonos_gobierno_eur:
+    rentabilidad_anual: null
+    volatilidad_anual: null
+    confianza: 0.5
+    fuente: ""
+    fecha_publicacion: ""
+    horizonte: ""
+    confirmado: false
+
+  bonos_corporativos_eur:
+    rentabilidad_anual: null
+    volatilidad_anual: null
+    confianza: 0.5
+    fuente: ""
+    fecha_publicacion: ""
+    horizonte: ""
+    confirmado: false
+
+  monetario_eur:
+    rentabilidad_anual: null
+    volatilidad_anual: null
+    confianza: 0.5
+    fuente: ""
+    fecha_publicacion: ""
+    horizonte: ""
+    confirmado: false
+
+  oro:
+    rentabilidad_anual: null
+    volatilidad_anual: null
+    confianza: 0.5
+    fuente: ""
+    fecha_publicacion: ""
+    horizonte: ""
+    confirmado: false
+
+  plata:
+    rentabilidad_anual: null
+    volatilidad_anual: null
+    confianza: 0.5
+    fuente: ""
+    fecha_publicacion: ""
+    horizonte: ""
+    confirmado: false
+
+  petroleo:
+    rentabilidad_anual: null
+    volatilidad_anual: null
+    confianza: 0.5
+    fuente: ""
+    fecha_publicacion: ""
+    horizonte: ""
+    confirmado: false
+
+# ---------------------------------------------------------------------
+# SIN PREVISIÓN (a propósito, no añadir aquí):
+#
+# - accion_individual: no hay previsiones fiables por empresa.
+#   Su rendimiento esperado sale solo del modelo factorial (histórico),
+#   con más incertidumbre.
+# - cripto: tampoco hay previsiones fiables. Solo modelo factorial,
+#   con más incertidumbre.
+#
+# No inventar previsiones para estas clases: si falta una fuente, avisar.
+# ---------------------------------------------------------------------
