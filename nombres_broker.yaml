@@ -1,0 +1,21 @@
+# =====================================================================
+# NOMBRES DE LA APP -> PRODUCTO DEL BROKER
+# =====================================================================
+# Tu hoja de patrimonio usa los nombres tal como los muestra Trade Republic
+# (p. ej. "Core S&P 500 USD(Acc)"). Aquí se dice a qué producto de
+# config/brokers/<broker>.yaml corresponde cada uno, indicando su TICKER.
+#
+# Cómo añadir uno nuevo:
+#   1) Añade el producto (con su ISIN y su ticker de Yahoo) en config/brokers/trade_republic.yaml.
+#   2) Escribe aquí:  "nombre exactamente como sale en la app": TICKER
+# (Mayúsculas y acentos no importan.) Solo pon equivalencias de las que estés seguro.
+# =====================================================================
+
+nombres:
+  "Core S&P 500 USD(Acc)": SXR8.DE
+  "Core MSCI World USD(Acc)": EUNL.DE
+  "Bitcoin": BTC-EUR
+
+  "NASDAQ 100 3X LEV USD(ACC)": QQQ3.MI
+  "Physical Gold USD (Acc)": IGLN.L
+  "Sunrise Energy Metals": 4CQA.F

@@ -1,0 +1,92 @@
+# =====================================================================
+# EXCEL: nombres de hojas y columnas del fichero plan_AAAA-MM-DD.xlsx
+# =====================================================================
+# Sirve para adaptar el Excel a tu "hoja de patrimonio" SIN tocar código:
+#   - nombre_hoja: cómo se llama la hoja.
+#   - columnas: "clave interna: Nombre de la columna en el Excel".
+#     * El ORDEN de las líneas es el orden de las columnas.
+#     * Para quitar una columna, bórrala o pon null en su nombre.
+#     * No cambies la clave (lo de la izquierda), solo el nombre (lo de la derecha).
+# Las hojas que no aparezcan aquí usan los nombres por defecto.
+# =====================================================================
+
+hojas:
+  plan:
+    nombre_hoja: Plan
+    columnas:
+      activo: Activo
+      ticker: Ticker
+      isin: ISIN
+      tipo: Tipo
+      bloque: Bloque
+      peso_objetivo: Peso objetivo
+      aportacion_mes: "% de tu aportación mensual"
+      euros: Importe del mes (€)        # solo se rellena si usas --importe
+  exposiciones:
+    nombre_hoja: Exposiciones
+    columnas:
+      concepto: Concepto
+      cartera: Cartera
+      objetivo: Objetivo
+      tolerancia: Tolerancia
+      dentro: Dentro de la banda
+  simulacion:
+    nombre_hoja: Simulación
+    columnas:
+      anio: Año
+      p10: Pesimista (p10)
+      p50: Mediana (p50)
+      p90: Optimista (p90)
+      aportado: Aportado acumulado (medio, con capital inicial)
+  posiciones:
+    nombre_hoja: Posiciones
+    columnas:
+      ticker: Ticker
+      nombre: Nombre
+      fecha_compra: Fecha de compra
+      participaciones: Participaciones
+      precio_medio: Precio medio de compra
+      coste: Coste
+      precio: Precio actual
+      valor: Valor actual
+      plusvalia: Plusvalía latente
+  avisos:
+    nombre_hoja: Avisos
+    columnas:
+      aviso: Aviso
+
+# =====================================================================
+# HOJA DE PATRIMONIO (Cartera_Trade_Republic.xlsx)
+# =====================================================================
+# Describe la maqueta de tu hoja de patrimonio, para IMPORTAR tus posiciones
+# (importar-excel) y para EXPORTAR una hoja nueva con la misma maqueta
+# (exportar-patrimonio / informe --patrimonio). Si cambias los textos de tu hoja
+# (títulos, cabeceras), cámbialos aquí también; no hace falta tocar código.
+# Al leer, las mayúsculas y los acentos no importan y basta con que el texto
+# de la cabecera CONTENGA lo escrito aquí.
+patrimonio:
+  titulo: Cartera de Trade Republic          # celda B2
+  seccion_activos: Activos                   # celda B4
+  cabecera_activos: Cuenta de valores        # B5: primera cabecera de la sección de activos
+  cabecera_cripto: Wallet Crypto             # primera cabecera de la sección de cripto
+  marcas_cripto: [crypto, cripto]            # si la cabecera contiene esto, la sección es cripto
+  col_precio_medio: Precio Medio de compra   # esta cabecera es la que identifica cada sección al importar
+  col_rendimiento: Rendimiento
+  col_posicion: Posicion
+  # Plan (columnas G..K, a la derecha de la hoja):
+  plan:
+    peso_actual: Peso actual
+    peso_objetivo: Peso objetivo
+    aportacion_pct: "% de tu aportación mensual"
+    aportacion_eur: Aportación mensual (€)   # solo se rellena con --importe
+    nota: Nota
+  # Tabla de activos del plan que aún no tienes:
+  nuevos:
+    titulo: "Plan: activos nuevos a comprar"
+    nombre: Nombre
+    isin: ISIN
+    peso_objetivo: Peso objetivo
+    aportacion_pct: "% de tu aportación mensual"
+    aportacion_eur: Aportación mensual (€)
+  # Anchos de columna (en caracteres):
+  anchos: {B: 26.09, C: 20.27, D: 14, E: 14, F: 3, G: 14, H: 14, I: 22, J: 22, K: 55}

@@ -1,0 +1,21 @@
+# =====================================================================
+# FISCALIDAD: base del ahorro (España)
+# =====================================================================
+# - Actualizar cada año con los tramos publicados por la AEAT / BOE.
+# - El usuario confirma cada tramo con fuente oficial (AEAT/BOE)
+#   antes de poner "confirmado: true".
+# - anio: año fiscal al que corresponden los tramos.
+# - fuente: referencia oficial (norma o página de la AEAT).
+# - tramos_base_ahorro: lista de tramos.
+#     hasta: límite superior del tramo en euros (null = sin límite).
+#     tipo:  tipo impositivo del tramo en tanto por uno (0.19 = 19 %).
+# - metodo_coste: criterio para calcular plusvalías (FIFO).
+# No inventar cifras: dejar null hasta tener la fuente oficial.
+# =====================================================================
+
+anio: null
+fuente: ""
+confirmado: false
+tramos_base_ahorro:   # 'hasta' en euros (null = sin límite), 'tipo' en tanto por uno
+  - {hasta: null, tipo: null}
+metodo_coste: FIFO

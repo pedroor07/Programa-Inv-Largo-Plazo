@@ -108,3 +108,13 @@ Columnas: `broker,ISIN,nombre,participaciones,precio_medio,fecha_compra`
 ## Nota
 
 Simulación basada en datos históricos y previsiones de terceros; no es asesoramiento financiero.
+
+## Versión web (Streamlit + Supabase)
+
+`streamlit_app.py` es la versión web: pide iniciar sesión y guarda tus objetivos, el plan y tus
+posiciones en Supabase (tabla creada con `sql/supabase_esquema.sql`). Tiene cuatro pestañas:
+objetivos y plan, aportación del mes, mis posiciones (con seguimiento) y simulación.
+Las claves de Supabase van en los *Secrets* de Streamlit (ver `.streamlit/secrets.toml.ejemplo`), nunca en GitHub.
+El rebalanceo con ventas, la fiscalidad, el informe HTML y el Excel siguen disponibles en la terminal (`main.py`).
+
+Probarla en tu ordenador: `streamlit run streamlit_app.py`

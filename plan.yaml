@@ -1,0 +1,51 @@
+# Configuración general del plan. Porcentajes en tanto por uno (0.05 = 5 %).
+
+horizonte_anios: 5
+objetivo_eur: null            # patrimonio que quieres alcanzar al final del horizonte (null = sin objetivo)
+broker_por_defecto: trade_republic
+perfil_por_defecto: 3
+
+# Límites duros (ningún perfil ni opción puede superarlos)
+limites:
+  cripto_max_absoluto: 0.15
+  max_activos: 15
+  # Máximo por acción individual (tipo 'accion'). Evita que una sola empresa domine la cartera.
+  max_accion_individual: 0.05
+
+# Reducción (shrinkage) del alpha histórico: alpha_usado = alpha x t² / (t² + k).
+# Las acciones individuales son ganadoras elegidas a posteriori (sesgo de selección), así que
+# su alpha se reduce mucho más (k mayor) que el de los ETF.
+alpha:
+  k_shrink: 4
+  k_shrink_acciones: 16
+
+# Beta objetivo: si es null se usa la del perfil. Tolerancia = margen permitido (± 0,05).
+beta:
+  objetivo: null
+  tolerancia: 0.05
+
+# Exposición a factores. null = el optimizador no impone nada para ese factor.
+#   SMB tamaño (empresas pequeñas), HML valor (empresas baratas), RMW rentabilidad,
+#   CMA inversión conservadora, WML momentum.
+factores:
+  region: Developed           # Developed (mundo desarrollado) o Europe
+  objetivos:
+    SMB: null
+    HML: null
+    RMW: null
+    CMA: null
+    WML: null
+  tolerancia: 0.05
+
+# Datos de mercado
+datos:
+  anios_historia: 10
+  benchmark: EUNL.DE          # MSCI World en EUR, referencia para la beta de mercado
+  libre_riesgo_respaldo: XEON.DE   # si falla el BCE, se usa la rentabilidad de este ETF monetario
+  dias_validez_cache: 7       # pasados estos días se vuelven a descargar los datos
+
+# Rendimiento esperado (fase 3): peso de las previsiones frente al histórico
+peso_previsiones: 0.5
+
+# Rebalanceo (fase 6): solo se proponen ventas si un activo se desvía más que esto de su peso objetivo
+umbral_venta: 0.05

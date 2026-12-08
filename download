@@ -1,0 +1,24 @@
+# --- Entorno y temporales (se regeneran solos) ---
+.venv/
+__pycache__/
+.pytest_cache/
+*.zip
+informes/
+
+# --- Datos personales: NUNCA al repositorio ---
+data/posiciones.csv
+data/posiciones.csv.bak*
+data/Cartera_Trade_Republic*.xlsx
+data/plan_actual.json
+config/mis_objetivos.yaml
+
+# --- Caché de datos de mercado (se descarga sola de Yahoo y Kenneth French) ---
+data/precios_eur.csv
+data/factores_*.csv
+data/libre_riesgo_eur.csv
+data/libre_riesgo_eur.fuente.txt
+data/usd_por_eur.csv
+
+# --- Secretos (claves de Supabase, etc.) ---
+.streamlit/secrets.toml
+.env
