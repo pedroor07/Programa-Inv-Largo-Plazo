@@ -1,0 +1,144 @@
+# =====================================================================
+# PREVISIONES A LARGO PLAZO por clase de activo
+# =====================================================================
+# Cómo leer este fichero:
+#
+# - Todas las cifras anuales van en TANTO POR UNO: 0.05 significa 5 %.
+# - Las rentabilidades son nominales en EUR, si la fuente lo permite.
+#   Si la fuente solo da cifras en otra moneda o en términos reales,
+#   indícalo en el campo "fuente".
+# - Cada cifra debe tener su fuente, fecha de publicación y horizonte
+#   (años a los que se refiere la previsión).
+# - El usuario confirma cada cifra antes de guardarla: cambia
+#   "confirmado: false" a "confirmado: true" solo después de revisarla.
+#   Las cifras no confirmadas no deben usarse.
+# - Si una clase no tiene previsión (valor null), el programa usa solo
+#   el histórico y avisa en el informe.
+# - confianza (de 0 a 1) = cuánto pesa la previsión frente al histórico
+#   en el rendimiento esperado. 0 = no pesa nada; 1 = pesa todo.
+# - Se revisa una vez al año.
+#
+# No inventar cifras: si no hay una previsión fiable, dejar null.
+# =====================================================================
+
+# Oro, plata y petróleo: BlackRock no publica previsión para ellos -> siguen sin previsión (solo histórico).
+previsiones:
+  rv_global_desarrollada:
+    rentabilidad_anual: 0.073
+    volatilidad_anual: 0.1784
+    confianza: 0.5
+    fuente: "BlackRock Capital Market Assumptions (Excel 'Starting point', EUR, 10 años) — APROXIMACIÓN: Global ex-EMU large cap (MSCI World ex EMU); BlackRock no da MSCI World en EUR. https://www.blackrock.com/blk-inst-c-assets/images/tools/blackrock-investment-institute/cma/blackrock-capital-market-assumptions.xlsx"
+    fecha_publicacion: "2026-11 (datos a 2026-09-30)"
+    horizonte: "10 años, geométrica, nominal en EUR"
+    confirmado: true   # confirmado por el usuario el 2026-12-08
+
+  rv_global:
+    rentabilidad_anual: 0.073
+    volatilidad_anual: 0.1784
+    confianza: 0.5
+    fuente: "BlackRock Capital Market Assumptions (Excel 'Starting point', EUR, 10 años) — APROXIMACIÓN: Global ex-EMU large cap (MSCI World ex EMU); BlackRock no da ACWI en EUR. https://www.blackrock.com/blk-inst-c-assets/images/tools/blackrock-investment-institute/cma/blackrock-capital-market-assumptions.xlsx"
+    fecha_publicacion: "2026-11 (datos a 2026-09-30)"
+    horizonte: "10 años, geométrica, nominal en EUR"
+    confirmado: true   # confirmado por el usuario el 2026-12-08
+
+  rv_eeuu:
+    rentabilidad_anual: 0.0817
+    volatilidad_anual: 0.191
+    confianza: 0.5
+    fuente: "BlackRock Capital Market Assumptions (Excel 'Starting point', EUR, 10 años) — US large cap equities (MSCI USA). https://www.blackrock.com/blk-inst-c-assets/images/tools/blackrock-investment-institute/cma/blackrock-capital-market-assumptions.xlsx"
+    fecha_publicacion: "2026-11 (datos a 2026-09-30)"
+    horizonte: "10 años, geométrica, nominal en EUR"
+    confirmado: true   # confirmado por el usuario el 2026-12-08
+
+  rv_europa:
+    rentabilidad_anual: 0.0653
+    volatilidad_anual: 0.1593
+    confianza: 0.5
+    fuente: "BlackRock Capital Market Assumptions (Excel 'Starting point', EUR, 10 años) — Europe large cap equities (MSCI Europe). https://www.blackrock.com/blk-inst-c-assets/images/tools/blackrock-investment-institute/cma/blackrock-capital-market-assumptions.xlsx"
+    fecha_publicacion: "2026-11 (datos a 2026-09-30)"
+    horizonte: "10 años, geométrica, nominal en EUR"
+    confirmado: true   # confirmado por el usuario el 2026-12-08
+
+  rv_emergentes:
+    rentabilidad_anual: 0.0857
+    volatilidad_anual: 0.2137
+    confianza: 0.5
+    fuente: "BlackRock Capital Market Assumptions (Excel 'Starting point', EUR, 10 años) — Emerging large cap equities (MSCI EM). https://www.blackrock.com/blk-inst-c-assets/images/tools/blackrock-investment-institute/cma/blackrock-capital-market-assumptions.xlsx"
+    fecha_publicacion: "2026-11 (datos a 2026-09-30)"
+    horizonte: "10 años, geométrica, nominal en EUR"
+    confirmado: true   # confirmado por el usuario el 2026-12-08
+
+  bonos_globales_cubiertos:
+    rentabilidad_anual: 0.0361
+    volatilidad_anual: 0.0349
+    confianza: 0.5
+    fuente: "BlackRock Capital Market Assumptions (Excel 'Starting point', EUR, 10 años) — Global aggregate bonds (Bloomberg Global Aggregate); el fichero no aclara si está cubierto a EUR. https://www.blackrock.com/blk-inst-c-assets/images/tools/blackrock-investment-institute/cma/blackrock-capital-market-assumptions.xlsx"
+    fecha_publicacion: "2026-11 (datos a 2026-09-30)"
+    horizonte: "10 años, geométrica, nominal en EUR"
+    confirmado: true   # confirmado por el usuario el 2026-12-08
+
+  bonos_gobierno_eur:
+    rentabilidad_anual: 0.0447
+    volatilidad_anual: 0.0458
+    confianza: 0.5
+    fuente: "BlackRock Capital Market Assumptions (Excel 'Starting point', EUR, 10 años) — EMU treasury bonds (Bloomberg Euro Aggregate Treasury). https://www.blackrock.com/blk-inst-c-assets/images/tools/blackrock-investment-institute/cma/blackrock-capital-market-assumptions.xlsx"
+    fecha_publicacion: "2026-11 (datos a 2026-09-30)"
+    horizonte: "10 años, geométrica, nominal en EUR"
+    confirmado: true   # confirmado por el usuario el 2026-12-08
+
+  bonos_corporativos_eur:
+    rentabilidad_anual: 0.045
+    volatilidad_anual: 0.037
+    confianza: 0.5
+    fuente: "BlackRock Capital Market Assumptions (Excel 'Starting point', EUR, 10 años) — EMU corporate bonds (Bloomberg Euro Aggregate Corporate). https://www.blackrock.com/blk-inst-c-assets/images/tools/blackrock-investment-institute/cma/blackrock-capital-market-assumptions.xlsx"
+    fecha_publicacion: "2026-11 (datos a 2026-09-30)"
+    horizonte: "10 años, geométrica, nominal en EUR"
+    confirmado: true   # confirmado por el usuario el 2026-12-08
+
+  monetario_eur:
+    rentabilidad_anual: 0.0263
+    volatilidad_anual: 0.0
+    confianza: 0.5
+    fuente: "BlackRock Capital Market Assumptions (Excel 'Starting point', EUR, 10 años) — EMU cash (3 meses). https://www.blackrock.com/blk-inst-c-assets/images/tools/blackrock-investment-institute/cma/blackrock-capital-market-assumptions.xlsx"
+    fecha_publicacion: "2026-11 (datos a 2026-09-30)"
+    horizonte: "10 años, geométrica, nominal en EUR"
+    confirmado: true   # confirmado por el usuario el 2026-12-08
+
+  oro:
+    rentabilidad_anual: null
+    volatilidad_anual: null
+    confianza: 0.5
+    fuente: ""
+    fecha_publicacion: ""
+    horizonte: ""
+    confirmado: false
+
+  plata:
+    rentabilidad_anual: null
+    volatilidad_anual: null
+    confianza: 0.5
+    fuente: ""
+    fecha_publicacion: ""
+    horizonte: ""
+    confirmado: false
+
+  petroleo:
+    rentabilidad_anual: null
+    volatilidad_anual: null
+    confianza: 0.5
+    fuente: ""
+    fecha_publicacion: ""
+    horizonte: ""
+    confirmado: false
+
+# ---------------------------------------------------------------------
+# SIN PREVISIÓN (a propósito, no añadir aquí):
+#
+# - accion_individual: no hay previsiones fiables por empresa.
+#   Su rendimiento esperado sale solo del modelo factorial (histórico),
+#   con más incertidumbre.
+# - cripto: tampoco hay previsiones fiables. Solo modelo factorial,
+#   con más incertidumbre.
+#
+# No inventar previsiones para estas clases: si falta una fuente, avisar.
+# ---------------------------------------------------------------------

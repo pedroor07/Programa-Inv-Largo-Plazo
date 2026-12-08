@@ -1,0 +1,78 @@
+# Perfiles de riesgo 1 (conservador) a 5 (muy agresivo).
+# Son valores por defecto: cualquier valor se puede cambiar al ejecutar (p. ej. --beta 1.1).
+# Todos los porcentajes se escriben en tanto por uno (0.15 = 15 %).
+#
+#   aversion_riesgo   cuánto penaliza el optimizador la volatilidad (más alto = más prudente)
+#   vol_max           volatilidad anual máxima que aceptas (0.15 = 15 %). El programa busca la cartera de
+#                     máxima rentabilidad esperada sin pasar de ese riesgo (cámbialo con --vol-max)
+#   beta_objetivo     sensibilidad deseada de la cartera frente al MSCI World (1.0 = igual que el mercado)
+#   cripto_max        máximo en criptomonedas. Nunca puede superar 0.15 (límite duro del plan).
+#   materias_primas_max  máximo conjunto en materias primas
+#   max_posicion      peso máximo de un solo activo
+#   bloques           peso mínimo y máximo de cada bloque (nucleo / satelite / especulativo)
+
+perfiles:
+  1:
+    nombre: Conservador
+    vol_max: 0.06
+    aversion_riesgo: 10.0
+    beta_objetivo: 0.5
+    cripto_max: 0.00
+    materias_primas_max: 0.10
+    max_posicion: 0.40
+    bloques:
+      nucleo:       {min: 0.80, max: 1.00}
+      satelite:     {min: 0.00, max: 0.20}
+      especulativo: {min: 0.00, max: 0.00}
+
+  2:
+    nombre: Moderado
+    vol_max: 0.09
+    aversion_riesgo: 6.0
+    beta_objetivo: 0.7
+    cripto_max: 0.02
+    materias_primas_max: 0.10
+    max_posicion: 0.40
+    bloques:
+      nucleo:       {min: 0.70, max: 1.00}
+      satelite:     {min: 0.00, max: 0.25}
+      especulativo: {min: 0.00, max: 0.03}
+
+  3:
+    nombre: Equilibrado
+    vol_max: 0.12
+    aversion_riesgo: 4.0
+    beta_objetivo: 0.9
+    cripto_max: 0.05
+    materias_primas_max: 0.12
+    max_posicion: 0.40
+    bloques:
+      nucleo:       {min: 0.60, max: 1.00}
+      satelite:     {min: 0.00, max: 0.30}
+      especulativo: {min: 0.00, max: 0.07}
+
+  4:
+    nombre: Dinámico
+    vol_max: 0.15
+    aversion_riesgo: 2.5
+    beta_objetivo: 1.0
+    cripto_max: 0.10
+    materias_primas_max: 0.15
+    max_posicion: 0.35
+    bloques:
+      nucleo:       {min: 0.50, max: 1.00}
+      satelite:     {min: 0.00, max: 0.35}
+      especulativo: {min: 0.00, max: 0.12}
+
+  5:
+    nombre: Muy agresivo
+    vol_max: 0.18
+    aversion_riesgo: 1.5
+    beta_objetivo: 1.1
+    cripto_max: 0.15
+    materias_primas_max: 0.15
+    max_posicion: 0.30
+    bloques:
+      nucleo:       {min: 0.40, max: 1.00}
+      satelite:     {min: 0.00, max: 0.40}
+      especulativo: {min: 0.00, max: 0.20}
