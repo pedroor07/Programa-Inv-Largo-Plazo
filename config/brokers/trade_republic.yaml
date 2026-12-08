@@ -1,1 +1,379 @@
+# Productos disponibles en Trade Republic.
+#
+# IMPORTANTE: revisa cada producto en la app de Trade Republic y, cuando lo hayas comprobado
+# (ISIN, que se puede comprar y si admite plan de ahorro), cambia "confirmado" a true.
+# El programa avisa de todo producto sin confirmar o sin ISIN.
+#
+# Campos de cada producto:
+#   nombre       nombre comercial
+#   isin         código ISIN (vacío si falta; el programa avisará). Las criptos no tienen ISIN.
+#   ticker       símbolo en Yahoo Finance de una bolsa europea que cotiza en EUR
+#   tipo         etf | accion | materia_prima | cripto
+#   bloque       nucleo | satelite | especulativo
+#   clase        clase de activo, para aplicar las previsiones a largo plazo (fase 3)
+#   ter          gastos anuales en % (null si no se conoce)
+#   acumulacion  true = reinvierte dividendos; false = los reparte
+#   plan_ahorro  true si se puede incluir en un plan de ahorro de Trade Republic
+#   futuros      (solo materias primas) true si replica futuros -> sufre coste de roll
+#   confirmado   true cuando lo hayas comprobado en la app
+#   candidato    (opcional, por defecto true) false = el producto se reconoce en tus posiciones, seguimiento,
+#                aportación, rebalanceo, fiscalidad y Excel, y se descargan sus precios, pero el optimizador
+#                NO le asigna peso objetivo ni aportación. Si lo tienes y supera el umbral de venta,
+#                el rebalanceo puede proponer venderlo.
+#
+# Tickers comprobados en Yahoo Finance (cotización en EUR, histórico mensual disponible) el 2026-12-08.
 
+broker:
+  id: trade_republic
+  nombre: Trade Republic
+  divisa: EUR
+  pais_fiscal: ES
+
+productos:
+  # ---------------- NÚCLEO: renta variable amplia ----------------
+  - nombre: iShares Core MSCI World UCITS ETF (Acc)
+    isin: IE00B4L5Y983
+    ticker: EUNL.DE
+    tipo: etf
+    bloque: nucleo
+    clase: rv_global_desarrollada
+    ter: 0.20
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: Vanguard FTSE All-World UCITS ETF (Acc)
+    isin: IE00BK5BQT80
+    ticker: VWCE.DE
+    tipo: etf
+    bloque: nucleo
+    clase: rv_global
+    ter: 0.19
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: iShares Core S&P 500 UCITS ETF (Acc)
+    isin: IE00B5BMR087
+    ticker: SXR8.DE
+    tipo: etf
+    bloque: nucleo
+    clase: rv_eeuu
+    ter: 0.07
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: iShares Core MSCI Europe UCITS ETF (Acc)
+    isin: IE00B4K48X80
+    ticker: IMAE.AS
+    tipo: etf
+    bloque: nucleo
+    clase: rv_europa
+    ter: 0.12
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: iShares Core EURO STOXX 50 UCITS ETF (Acc)
+    isin: IE00B53L3W79
+    ticker: SXRT.DE
+    tipo: etf
+    bloque: nucleo
+    clase: rv_europa
+    ter: 0.10
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: iShares Core MSCI EM IMI UCITS ETF (Acc)
+    isin: IE00BKM4GZ66
+    ticker: IS3N.DE
+    tipo: etf
+    bloque: nucleo
+    clase: rv_emergentes
+    ter: 0.18
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  # ---------------- NÚCLEO: renta fija y liquidez ----------------
+  - nombre: iShares Core Global Aggregate Bond UCITS ETF EUR Hedged (Acc)
+    isin: IE00BDBRDM35
+    ticker: EUNA.DE
+    tipo: etf
+    bloque: nucleo
+    clase: bonos_globales_cubiertos
+    ter: 0.10
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: iShares € Govt Bond 7-10yr UCITS ETF (Acc)
+    isin: ""          # pendiente: copia el ISIN desde la app
+    ticker: SXRQ.DE
+    tipo: etf
+    bloque: nucleo
+    clase: bonos_gobierno_eur
+    ter: null
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: iShares Core € Corp Bond UCITS ETF (Dist)
+    isin: IE00B3F81R35
+    ticker: EUN5.DE
+    tipo: etf
+    bloque: nucleo
+    clase: bonos_corporativos_eur
+    ter: 0.09
+    acumulacion: false
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: Xtrackers II EUR Overnight Rate Swap UCITS ETF 1C
+    isin: LU0290358497
+    ticker: XEON.DE
+    tipo: etf
+    bloque: nucleo
+    clase: monetario_eur
+    ter: 0.10
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  # ---------------- SATÉLITE: factores ----------------
+  - nombre: iShares Edge MSCI World Value Factor UCITS ETF (Acc)
+    isin: IE00BP3QZB59
+    ticker: IS3S.DE
+    tipo: etf
+    bloque: satelite
+    clase: rv_global_desarrollada
+    ter: 0.30
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: iShares Edge MSCI World Momentum Factor UCITS ETF (Acc)
+    isin: IE00BP3QZ825
+    ticker: IS3R.DE
+    tipo: etf
+    bloque: satelite
+    clase: rv_global_desarrollada
+    ter: 0.30
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: iShares Edge MSCI World Quality Factor UCITS ETF (Acc)
+    isin: IE00BP3QZ601
+    ticker: IS3Q.DE
+    tipo: etf
+    bloque: satelite
+    clase: rv_global_desarrollada
+    ter: 0.30
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: iShares MSCI World Small Cap UCITS ETF (Acc)
+    isin: IE00BF4RFH31
+    ticker: IUSN.DE
+    tipo: etf
+    bloque: satelite
+    clase: rv_global_desarrollada
+    ter: 0.35
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: SPDR MSCI USA Small Cap Value Weighted UCITS ETF (Acc)
+    isin: IE00BSPLC413
+    ticker: ZPRV.DE
+    tipo: etf
+    bloque: satelite
+    clase: rv_eeuu
+    ter: 0.30
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: SPDR MSCI Europe Small Cap Value Weighted UCITS ETF (Acc)
+    isin: IE00BSPLC298
+    ticker: ZPRX.DE
+    tipo: etf
+    bloque: satelite
+    clase: rv_europa
+    ter: 0.30
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: iShares NASDAQ 100 UCITS ETF (Acc)
+    isin: IE00B53SZB19
+    ticker: SXRV.DE
+    tipo: etf
+    bloque: satelite
+    clase: rv_eeuu
+    ter: 0.30
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  # ---------------- SATÉLITE: materias primas ----------------
+  - nombre: Xetra-Gold (ETC respaldado por oro físico)
+    isin: DE000A0S9GB0
+    ticker: 4GLD.DE
+    tipo: materia_prima
+    bloque: satelite
+    clase: oro
+    ter: null
+    acumulacion: true
+    plan_ahorro: true
+    futuros: false
+    confirmado: false
+
+  - nombre: Xtrackers Physical Silver ETC (EUR)
+    isin: ""          # pendiente: copia el ISIN desde la app
+    ticker: XAD6.DE
+    tipo: materia_prima
+    bloque: satelite
+    clase: plata
+    ter: null
+    acumulacion: true
+    plan_ahorro: false
+    futuros: false
+    confirmado: false
+
+  # ---------------- ESPECULATIVO ----------------
+  - nombre: WisdomTree WTI Crude Oil (ETC sobre futuros)
+    isin: GB00B15KXV33
+    ticker: CRUD.MI
+    tipo: materia_prima
+    bloque: especulativo
+    clase: petroleo
+    ter: 0.49
+    acumulacion: true
+    plan_ahorro: false
+    futuros: true
+    confirmado: false
+
+  - nombre: Apple
+    isin: US0378331005
+    ticker: APC.DE
+    tipo: accion
+    bloque: satelite
+    clase: accion_individual
+    ter: 0.0
+    acumulacion: false
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: Microsoft
+    isin: US5949181045
+    ticker: MSF.DE
+    tipo: accion
+    bloque: satelite
+    clase: accion_individual
+    ter: 0.0
+    acumulacion: false
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: ASML Holding
+    isin: NL0010273215
+    ticker: ASML.AS
+    tipo: accion
+    bloque: satelite
+    clase: accion_individual
+    ter: 0.0
+    acumulacion: false
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: Iberdrola
+    isin: ES0144580Y14
+    ticker: IBE.MC
+    tipo: accion
+    bloque: satelite
+    clase: accion_individual
+    ter: 0.0
+    acumulacion: false
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: Inditex
+    isin: ES0148396007
+    ticker: ITX.MC
+    tipo: accion
+    bloque: satelite
+    clase: accion_individual
+    ter: 0.0
+    acumulacion: false
+    plan_ahorro: true
+    confirmado: false
+
+  # ---------------- Productos que ya tienes en cartera ----------------
+  - nombre: iShares Physical Gold ETC
+    isin: IE00B4ND3602
+    ticker: IGLN.L        # cotiza en USD en Londres (el programa lo convierte a EUR); en Trade Republic se
+                          # negocia en EUR como PPFB.DE, pero ese ticker solo tiene historia desde 2021-08
+    tipo: materia_prima
+    bloque: satelite
+    clase: oro
+    ter: null
+    acumulacion: true
+    plan_ahorro: true     # NO confirmado: comprueba en la app si admite plan de ahorro
+    futuros: false        # oro físico: sin coste de roll
+    candidato: true
+    confirmado: true
+
+  - nombre: WisdomTree NASDAQ 100 3x Daily Leveraged
+    isin: IE00BLRPRL42
+    ticker: QQQ3.MI       # Borsa Italiana, EUR
+    tipo: etf
+    bloque: especulativo
+    clase: apalancado     # sin previsión fiable por naturaleza (como acción individual y cripto)
+    ter: null
+    acumulacion: true
+    plan_ahorro: false    # no confirmado
+    candidato: false
+    confirmado: true
+    comentario: >-
+      ETF apalancado x3 con reajuste diario: sufre "volatility decay", no apto para mantener a largo plazo;
+      su histórico 2017-2026 (Nasdaq muy alcista) exagera su rentabilidad.
+
+  - nombre: Sunrise Energy Metals
+    isin: AU0000143729
+    ticker: 4CQA.F        # Fráncfort, EUR
+    tipo: accion
+    bloque: especulativo
+    clase: accion_individual
+    ter: 0.0
+    acumulacion: false
+    plan_ahorro: false
+    candidato: false
+    confirmado: true
+    comentario: pequeña minera australiana (ASX SRL), muy volátil y poco líquida en Fráncfort.
+
+  - nombre: Bitcoin
+    isin: ""          # las criptomonedas no tienen ISIN
+    ticker: BTC-EUR
+    tipo: cripto
+    bloque: especulativo
+    clase: cripto
+    ter: null
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
+
+  - nombre: Ethereum
+    isin: ""
+    ticker: ETH-EUR
+    tipo: cripto
+    bloque: especulativo
+    clase: cripto
+    ter: null
+    acumulacion: true
+    plan_ahorro: true
+    confirmado: false
