@@ -239,14 +239,29 @@ def pestana_simulacion():
     _pie()
 
 
+def _entrar_automatico() -> bool:
+    """Si en Secrets hay email y password, entra sola sin pedir nada (la app debe ser privada en Streamlit)."""
+    s = st.secrets.get("supabase", {})
+    if not (s.get("email") and s.get("password")):
+        return False
+    try:
+        r = _cliente().auth.sign_in_with_password({"email": s["email"], "password": s["password"]})
+    except Exception:
+        st.error("No se ha podido entrar con el email y la contraseña de Secrets. Revísalos en Settings → Secrets.")
+        st.stop()
+    st.session_state.usuario = {"id": r.user.id, "email": r.user.email}
+    st.session_state.automatico = True
+    return True
+
+
 # ---------------------------------------------------------------- página
-if "usuario" not in st.session_state:
+if "usuario" not in st.session_state and not _entrar_automatico():
     _login()
     st.stop()
 
 with st.sidebar:
     st.write(f"Sesión: {st.session_state.usuario['email']}")
-    if st.button("Cerrar sesión"):
+    if not st.session_state.get("automatico") and st.button("Cerrar sesión"):
         try:
             _cliente().auth.sign_out()
         finally:
