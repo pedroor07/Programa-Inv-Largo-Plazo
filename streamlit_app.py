@@ -1,11 +1,15 @@
 """Versión web del plan de inversión (Streamlit + Supabase).
 
 Para probarla en tu ordenador:   streamlit run streamlit_app.py
-Necesita las claves de Supabase en .streamlit/secrets.toml (en tu ordenador) o en "Secrets" (en Streamlit Cloud):
+No pide usuario ni contraseña. Necesita las claves de Supabase en .streamlit/secrets.toml (en tu ordenador)
+o en "Secrets" (en Streamlit Cloud):
 
     [supabase]
     url = "https://xxxx.supabase.co"
-    key = "tu clave pública (anon / publishable)"
+    key = "tu clave secreta (secret / service_role)"
+
+La clave secreta solo la usa el servidor de Streamlit; nunca llega al navegador. Deja la app como privada
+en Streamlit (Share) para que nadie más pueda abrirla.
 """
 from __future__ import annotations
 
@@ -19,44 +23,37 @@ from inversion.optimizador import InfactibleError
 st.set_page_config(page_title="Plan de inversión", page_icon="📈", layout="wide")
 
 
-# ---------------------------------------------------------------- Supabase e inicio de sesión
+# ---------------------------------------------------------------- Supabase
 def _cliente():
     from supabase import create_client
     if "cliente" not in st.session_state:
         try:
             s = st.secrets["supabase"]
-            st.session_state.cliente = create_client(s["url"], s["key"])
+            st.session_state.cliente = create_client(s["url"].strip(), s["key"].strip())
         except (KeyError, FileNotFoundError):
             st.error("Faltan las claves de Supabase. Añádelas en Settings → Secrets de Streamlit "
                      "(o en .streamlit/secrets.toml si lo pruebas en tu ordenador).")
             st.stop()
+        except Exception as e:
+            st.error(f"No se ha podido conectar con Supabase. Revisa la URL y la clave de Secrets.\n\nDetalle: {e}")
+            st.stop()
     return st.session_state.cliente
 
 
-def _login() -> None:
-    st.title("📈 Plan de inversión a largo plazo")
-    with st.form("form_login"):
-        email = st.text_input("Email")
-        clave = st.text_input("Contraseña", type="password")
-        entrar = st.form_submit_button("Entrar")
-    if entrar:
-        try:
-            r = _cliente().auth.sign_in_with_password({"email": email.strip(), "password": clave})
-        except Exception:
-            st.error("Email o contraseña incorrectos.")
-            return
-        st.session_state.usuario = {"id": r.user.id, "email": r.user.email}
-        st.rerun()
-
-
 def _almacen() -> almacen.Almacen:
-    return almacen.Almacen(_cliente(), st.session_state.usuario["id"])
+    return almacen.Almacen(_cliente())
 
 
 def _leer(clave):
     k = f"datos_{clave}"
     if k not in st.session_state:
-        st.session_state[k] = _almacen().leer(clave)
+        try:
+            st.session_state[k] = _almacen().leer(clave)
+        except Exception as e:
+            st.error("No se pueden leer tus datos de Supabase. Comprueba que has creado la tabla con "
+                     "sql/supabase_esquema.sql y que en Secrets está la clave secreta (no la publishable)."
+                     f"\n\nDetalle: {e}")
+            st.stop()
     return st.session_state[k]
 
 
@@ -239,35 +236,7 @@ def pestana_simulacion():
     _pie()
 
 
-def _entrar_automatico() -> bool:
-    """Si en Secrets hay email y password, entra sola sin pedir nada (la app debe ser privada en Streamlit)."""
-    s = st.secrets.get("supabase", {})
-    if not (s.get("email") and s.get("password")):
-        return False
-    try:
-        r = _cliente().auth.sign_in_with_password({"email": s["email"], "password": s["password"]})
-    except Exception:
-        st.error("No se ha podido entrar con el email y la contraseña de Secrets. Revísalos en Settings → Secrets.")
-        st.stop()
-    st.session_state.usuario = {"id": r.user.id, "email": r.user.email}
-    st.session_state.automatico = True
-    return True
-
-
 # ---------------------------------------------------------------- página
-if "usuario" not in st.session_state and not _entrar_automatico():
-    _login()
-    st.stop()
-
-with st.sidebar:
-    st.write(f"Sesión: {st.session_state.usuario['email']}")
-    if not st.session_state.get("automatico") and st.button("Cerrar sesión"):
-        try:
-            _cliente().auth.sign_out()
-        finally:
-            st.session_state.clear()
-            st.rerun()
-
 st.title("📈 Plan de inversión a largo plazo")
 t1, t2, t3, t4 = st.tabs(["Objetivos y plan", "Aportación del mes", "Mis posiciones", "Simulación"])
 with t1:
