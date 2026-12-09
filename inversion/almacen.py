@@ -1,11 +1,12 @@
 """Guardar tus datos en Supabase (para la versión web).
 
 En la web no se pueden usar ficheros (Streamlit Cloud los borra al reiniciar), así que tus objetivos,
-el plan y tus posiciones se guardan en una tabla de Supabase llamada `datos_usuario`:
-una fila por usuario y por tipo de dato ("objetivos", "plan", "posiciones"), con el contenido en JSON.
+el plan y tus posiciones se guardan en una tabla de Supabase llamada `datos_app`:
+una fila por tipo de dato ("objetivos", "plan", "posiciones"), con el contenido en JSON.
 
-La tabla se crea con el script sql/supabase_esquema.sql. Supabase solo deja a cada usuario leer y
-escribir sus propias filas (Row Level Security), así que la clave pública no da acceso a tus datos.
+La tabla se crea con el script sql/supabase_esquema.sql. Tiene la seguridad (RLS) activada y sin permisos
+públicos: solo se puede leer con la clave secreta de Supabase, que vive en los Secrets de Streamlit
+(en el servidor, nunca en el navegador ni en GitHub).
 """
 from __future__ import annotations
 
@@ -14,31 +15,28 @@ from datetime import datetime, timezone
 
 import pandas as pd
 
-TABLA = "datos_usuario"
+TABLA = "datos_app"
 CLAVES = ("objetivos", "plan", "posiciones")
 COLUMNAS_POSICIONES = ["broker", "ISIN", "nombre", "participaciones", "precio_medio", "fecha_compra"]
 
 
 class Almacen:
-    """Lee y escribe los datos de un usuario. `cliente` es un cliente de supabase con la sesión iniciada."""
+    """Lee y escribe tus datos. `cliente` es un cliente de supabase creado con la clave secreta."""
 
-    def __init__(self, cliente, user_id: str):
+    def __init__(self, cliente):
         self.cliente = cliente
-        self.user_id = user_id
 
     def leer(self, clave: str):
         if clave not in CLAVES:
             raise ValueError(f"Clave desconocida: {clave}")
-        r = (self.cliente.table(TABLA).select("contenido")
-             .eq("user_id", self.user_id).eq("clave", clave).execute())
+        r = self.cliente.table(TABLA).select("contenido").eq("clave", clave).execute()
         return r.data[0]["contenido"] if r.data else None
 
     def guardar(self, clave: str, contenido) -> None:
         if clave not in CLAVES:
             raise ValueError(f"Clave desconocida: {clave}")
-        fila = {"user_id": self.user_id, "clave": clave, "contenido": contenido,
-                "actualizado": datetime.now(timezone.utc).isoformat()}
-        self.cliente.table(TABLA).upsert(fila, on_conflict="user_id,clave").execute()
+        fila = {"clave": clave, "contenido": contenido, "actualizado": datetime.now(timezone.utc).isoformat()}
+        self.cliente.table(TABLA).upsert(fila, on_conflict="clave").execute()
 
 
 # ---------------------------------------------------------------- posiciones <-> tabla
